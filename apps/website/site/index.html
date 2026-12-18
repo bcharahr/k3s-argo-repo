@@ -11,9 +11,9 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://{{ .Values.ingress.host }}/">
 <link rel="canonical" href="https://{{ .Values.ingress.host }}/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v={{ .Files.Get "site/favicon.svg" | sha256sum | trunc 8 }}" type="image/svg+xml">
 <link rel="preload" href="/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v={{ .Files.Get "site/style.css" | sha256sum | trunc 8 }}">
 </head>
 <body>
 {{- $contact := or .Values.contact.email .Values.contact.phone }}
@@ -49,7 +49,7 @@
       <a class="btn {{ if $contact }}ghost{{ end }}" href="#help">See how we help</a>
     </p>
   </div>
-  <img class="stack" src="/stack.webp" width="1200" height="1060" fetchpriority="high" alt="Floating slabs of black glass and silver metal stacked around a glowing blue core, with a processor on top.">
+  <img class="stack" src="/stack.webp?v={{ .Files.Get "site/stack.webp" | sha256sum | trunc 8 }}" width="1200" height="1060" fetchpriority="high" alt="Floating slabs of black glass and silver metal stacked around a glowing blue core, with a processor on top.">
 </section>
 <ul class="band strip" aria-label="Platforms we work with">
   <li><svg class="ico" aria-hidden="true"><use href="#i-linux"/></svg>Linux</li>
@@ -110,8 +110,8 @@
 
 <section id="cloud">
   <div class="scene">
-    <img src="/datacentre.webp" width="1600" height="760" alt="A data centre aisle lined with server racks and blue status lights.">
-    <img class="tux" src="/tux.webp" width="641" height="693" alt="Tux, the Linux penguin.">
+    <img src="/datacentre.webp?v={{ .Files.Get "site/datacentre.webp" | sha256sum | trunc 8 }}" width="1600" height="760" alt="A data centre aisle lined with server racks and blue status lights.">
+    <img class="tux" src="/tux.webp?v={{ .Files.Get "site/tux.webp" | sha256sum | trunc 8 }}" width="641" height="693" alt="Tux, the Linux penguin.">
     <div class="band">
       <h2>Linux and cloud, run as one estate</h2>
       <p class="lead">Most companies have servers in more than one place. We give them the same build standards, access rules and automation wherever they run.</p>
@@ -144,7 +144,7 @@
 
 <section id="automation">
   <div class="band chip">
-    <img src="/chip.webp" width="1300" height="950" alt="A silver processor on a black circuit board, with blue light running along the traces.">
+    <img src="/chip.webp?v={{ .Files.Get "site/chip.webp" | sha256sum | trunc 8 }}" width="1300" height="950" alt="A silver processor on a black circuit board, with blue light running along the traces.">
     <div>
       <h2>DevOps automation, connected to AI</h2>
       <p class="lead">We build pipelines, infrastructure as code and GitOps. Then we connect AI assistants to your systems through MCP, the Model Context Protocol, with permissions you set.</p>
@@ -183,6 +183,13 @@
 
 <footer class="band">
   <p><span class="brand" role="img" aria-label="3A Evolution"><svg viewBox="0 0 61 40" aria-hidden="true"><path class="g" d="M4 5.5h17.5L12.5 17.5c7.5 0 11.5 3.5 11.5 8.5s-4 8.5-10 8.5c-4.5 0-8-2-10-5"/><path class="g" d="M30 35.5L43.5 5l13.5 30.5"/><path class="b" d="M43.5 19.5l7 16h-14z"/></svg><span>Evolution</span></span>Linux, cloud and DevOps consulting</p>
+  <nav class="footnav" aria-label="Sections">
+    <a href="#help">How we help</a>
+    <a href="#redhat">Red Hat</a>
+    <a href="#cloud">Cloud</a>
+    <a href="#procurement">Procurement</a>
+    <a href="#automation">DevOps and AI</a>
+  </nav>
   <p class="legal">Red Hat, Red Hat Enterprise Linux, OpenShift, Ansible and Satellite are trademarks of Red Hat, Inc. Linux is a registered trademark of Linus Torvalds. Tux was created by Larry Ewing (lewing at isc.tamu.edu) with The GIMP. OpenStack and AWS are trademarks of their respective owners. Product names are used to describe our services and do not imply endorsement.</p>
 </footer>
 </body>
