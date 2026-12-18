@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3A Evolution | Linux, cloud and DevOps consulting</title>
+<meta name="description" content="IT consulting for Linux, cloud and DevOps. Specialists in Red Hat OpenStack, OpenShift, Ansible Automation Platform and Satellite, plus AI, MCP, vendor management and procurement.">
+<meta name="theme-color" content="#07090c">
+<meta property="og:title" content="3A Evolution | Linux, cloud and DevOps consulting">
+<meta property="og:description" content="Red Hat platforms, cloud, automation and AI, from design to day-two operations.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://{{ .Values.ingress.host }}/">
+<link rel="canonical" href="https://{{ .Values.ingress.host }}/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+{{- $contact := or .Values.contact.email .Values.contact.phone }}
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="band top">
+  <a class="brand" href="/">
+    <svg viewBox="0 0 32 26" aria-hidden="true"><path class="m1" d="M16 12 30 19 16 26 2 19z"/><path class="m2" d="M16 6 30 13 16 20 2 13z"/><path class="m3" d="M16 0 30 7 16 14 2 7z"/></svg>
+    3A Evolution
+  </a>
+  <nav aria-label="Main">
+    <a href="#redhat">Red Hat</a>
+    <a href="#cloud">Cloud</a>
+    <a href="#procurement">Procurement</a>
+    <a href="#automation">DevOps and AI</a>
+    {{- if $contact }}
+    <a class="navcta" href="#contact">Contact</a>
+    {{- end }}
+  </nav>
+</header>
+
+<main id="main">
+<section class="band hero">
+  <div>
+    <h1>Linux, cloud and DevOps consulting</h1>
+    <p class="lead">We design, build and automate the platforms your business runs on, with deep specialism in Red Hat. One team from the operating system up to AI.</p>
+    <p class="actions">
+      {{- if $contact }}
+      <a class="btn" href="#contact">Talk to us</a>
+      {{- end }}
+      <a class="btn {{ if $contact }}ghost{{ end }}" href="#redhat">See what we do</a>
+    </p>
+  </div>
+  <img class="stack" src="/stack.webp" width="1200" height="1060" fetchpriority="high" alt="Floating slabs of black glass and silver metal stacked around a glowing blue core, with a processor on top.">
+</section>
+
+<section class="band silver" id="redhat">
+  <h2>Red Hat platforms are our specialism</h2>
+  <p class="lead">Installation is the easy part. We design for your workloads, hand over clean documentation, and make upgrades routine.</p>
+  <div class="products">
+    <article>
+      <h3>OpenShift</h3>
+      <p>Kubernetes your teams can build on, in the data centre or the cloud.</p>
+      <ul><li>Cluster design and installation</li><li>GitOps delivery with Argo CD</li><li>Upgrades, security and access control</li></ul>
+    </article>
+    <article>
+      <h3>OpenStack</h3>
+      <p>Private cloud on your own hardware, including OpenStack Services on OpenShift.</p>
+      <ul><li>Architecture, networking and storage</li><li>Deployment and version migration</li><li>Day-two operations and troubleshooting</li></ul>
+    </article>
+    <article>
+      <h3>Ansible Automation Platform</h3>
+      <p>Manual runbooks turned into reviewed, repeatable automation.</p>
+      <ul><li>Platform rollout, and moves from AWX</li><li>Playbooks, roles and execution environments</li><li>Self-service workflows with approvals</li></ul>
+    </article>
+    <article>
+      <h3>Satellite</h3>
+      <p>One place to patch, provision and account for every RHEL host.</p>
+      <ul><li>Content views and lifecycle environments</li><li>Patch and errata management</li><li>Provisioning and subscription reporting</li></ul>
+    </article>
+  </div>
+</section>
+
+<section id="cloud">
+  <div class="scene">
+    <img src="/datacentre.webp" width="1600" height="760" alt="A data centre aisle lined with server racks and blue status lights.">
+    <div class="band">
+      <h2>Linux and cloud, run as one estate</h2>
+      <p class="lead">Most companies have servers in more than one place. We give them the same build standards, access rules and automation wherever they run.</p>
+    </div>
+  </div>
+  <div class="band quadband">
+  <dl class="quad">
+    <div><dt>Linux</dt><dd>Builds, hardening, performance tuning, migrations and support for enterprise distributions.</dd></div>
+    <div><dt>AWS</dt><dd>Account and network design, workload migration, and cost and security reviews.</dd></div>
+    <div><dt>Hybrid cloud</dt><dd>Private and public cloud connected, with workloads placed where they make sense.</dd></div>
+    <div><dt>AWX</dt><dd>Open source Ansible control for teams that don't need a full enterprise subscription.</dd></div>
+  </dl>
+  </div>
+</section>
+
+<section class="band silver" id="procurement">
+  <div class="split">
+    <div>
+      <h2>Vendor management and procurement</h2>
+      <p class="lead">Buying technology takes technical judgement. We sit on your side of the table, from first requirements to renewal.</p>
+    </div>
+    <dl>
+      <div><dt>Sourcing</dt><dd>Requirements, quotes and like-for-like comparison of hardware, software and cloud.</dd></div>
+      <div><dt>Licensing</dt><dd>Subscriptions sized to what you use, with renewals tracked before they lapse.</dd></div>
+      <div><dt>Vendors</dt><dd>A single point of contact for suppliers, support cases and escalations.</dd></div>
+      <div><dt>Delivery</dt><dd>Orders, lead times and installation coordinated with your project plan.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="automation">
+  <div class="band chip">
+    <img src="/chip.webp" width="1300" height="950" alt="A silver processor on a black circuit board, with blue light running along the traces.">
+    <div>
+      <h2>DevOps automation, connected to AI</h2>
+      <p class="lead">We build pipelines, infrastructure as code and GitOps. Then we connect AI assistants to your systems through MCP, the Model Context Protocol, with permissions you set.</p>
+    </div>
+  </div>
+  <div class="band blueband">
+  <ol class="flow">
+    <li><b>Your engineer</b><span>Asks “why is this deployment failing?” in plain language.</span></li>
+    <li><b>AI assistant</b><span>Works out what it needs to know and which tools to call.</span></li>
+    <li><b>MCP server</b><span>Exposes only the actions you approved. Read-only is a good start.</span></li>
+    <li><b>Your platform</b><span>Clusters, Ansible, Git and monitoring return live answers.</span></li>
+  </ol>
+  <ul class="three">
+    <li><b>CI/CD and GitOps</b>Every change reviewed in Git, deployed automatically and easy to roll back.</li>
+    <li><b>Infrastructure as code</b>Environments you can rebuild from a repository, with no hand-made servers.</li>
+    <li><b>Custom MCP servers</b>Secure connections between AI tools and the internal systems you already have.</li>
+  </ul>
+  </div>
+</section>
+{{- if $contact }}
+
+<section class="band contact" id="contact">
+  <h2>Tell us what you're running</h2>
+  <p class="lead">A few lines about your platform and what needs to change is enough to start.</p>
+  <p class="actions">
+    {{- with .Values.contact.email }}
+    <a class="btn" href="mailto:{{ . }}">{{ . }}</a>
+    {{- end }}
+    {{- with .Values.contact.phone }}
+    <a class="btn ghost" href="tel:{{ . | replace " " "" }}">{{ . }}</a>
+    {{- end }}
+  </p>
+</section>
+{{- end }}
+</main>
+
+<footer class="band">
+  <p><b>3A Evolution</b><br>Linux, cloud and DevOps consulting</p>
+  <p class="legal">Red Hat, Red Hat Enterprise Linux, OpenShift, Ansible and Satellite are trademarks of Red Hat, Inc. Linux is a registered trademark of Linus Torvalds. OpenStack and AWS are trademarks of their respective owners. Product names are used to describe our services and do not imply endorsement.</p>
+</footer>
+</body>
+</html>

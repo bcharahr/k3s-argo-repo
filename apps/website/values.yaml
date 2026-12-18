@@ -1,0 +1,33 @@
+replicaCount: 2
+
+# Shown publicly on the site. While both are empty, the contact section and its buttons are left out.
+# Mail for @3aevolution.com needs Cloudflare Email Routing (MX records) to be enabled.
+contact:
+  email: "info@3aevolution.com"
+  phone: ""
+
+image:
+  repository: docker.io/nginxinc/nginx-unprivileged
+  tag: 1.30-alpine
+  pullPolicy: IfNotPresent
+
+service:
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: true
+  className: traefik
+  host: www.3aevolution.com
+  clusterIssuer: "letsencrypt-cloudflare"
+  tls:
+    enabled: true
+    secretName: website-tls
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 16Mi
+  limits:
+    cpu: 100m
+    memory: 64Mi

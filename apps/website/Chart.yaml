@@ -1,0 +1,6 @@
+apiVersion: v2
+name: website
+description: 3A Evolution company website (static site on nginx)
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
