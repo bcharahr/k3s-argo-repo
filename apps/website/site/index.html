@@ -11,6 +11,9 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://{{ .Values.ingress.host }}/">
 <link rel="canonical" href="https://{{ .Values.ingress.host }}/">
+<link rel="alternate" hreflang="en" href="https://{{ .Values.ingress.host }}/">
+<link rel="alternate" hreflang="fr" href="https://{{ .Values.ingress.host }}/fr">
+<link rel="alternate" hreflang="x-default" href="https://{{ .Values.ingress.host }}/">
 <link rel="icon" href="/favicon.svg?v={{ .Files.Get "site/favicon.svg" | sha256sum | trunc 8 }}" type="image/svg+xml">
 <link rel="preload" href="/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v={{ .Files.Get "site/style.css" | sha256sum | trunc 8 }}">
@@ -31,6 +34,7 @@
     <a href="#cloud">Cloud</a>
     <a href="#procurement">Procurement</a>
     <a href="#automation">DevOps and AI</a>
+    <a class="lang" href="/fr" hreflang="fr" lang="fr">Français</a>
     {{- if $contact }}
     <a class="navcta" href="#contact">Contact</a>
     {{- end }}

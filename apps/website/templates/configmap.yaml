@@ -1,4 +1,5 @@
-# Site content lives in site/. index.html is rendered with tpl so it can use .Values.
+# Site content lives in site/. The pages are rendered with tpl so they can use .Values.
+# index.html is English and fr.html is French, served at /fr. Change the text in both.
 # Keep each ConfigMap under 256 KiB: client-side apply stores a copy in an annotation.
 # Each picture gets its own ConfigMap for that reason.
 apiVersion: v1
@@ -11,6 +12,8 @@ metadata:
 data:
   index.html: |
     {{- tpl (.Files.Get "site/index.html") . | nindent 4 }}
+  fr.html: |
+    {{- tpl (.Files.Get "site/fr.html") . | nindent 4 }}
   style.css: |
     {{- .Files.Get "site/style.css" | nindent 4 }}
   favicon.svg: |
@@ -60,6 +63,10 @@ data:
         access_log off;
         default_type text/plain;
         return 200 "ok\n";
+      }
+
+      location ~ ^/fr/?$ {
+        try_files /fr.html =404;
       }
 
       location / {
