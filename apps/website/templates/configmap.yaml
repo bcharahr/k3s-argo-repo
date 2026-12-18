@@ -1,0 +1,67 @@
+# Site content lives in site/. index.html is rendered with tpl so it can use .Values.
+# Keep each ConfigMap under 256 KiB: client-side apply stores a copy in an annotation.
+# Each picture gets its own ConfigMap for that reason.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-content
+  labels:
+    app.kubernetes.io/name: website
+    app.kubernetes.io/instance: {{ .Release.Name }}
+data:
+  index.html: |
+    {{- tpl (.Files.Get "site/index.html") . | nindent 4 }}
+  style.css: |
+    {{- .Files.Get "site/style.css" | nindent 4 }}
+  favicon.svg: |
+    {{- .Files.Get "site/favicon.svg" | nindent 4 }}
+binaryData:
+  hanken-grotesk.woff2: {{ .Files.Get "site/hanken-grotesk.woff2" | b64enc }}
+{{- range $path, $_ := .Files.Glob "site/*.webp" }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $.Release.Name }}-{{ base $path | trimSuffix ".webp" }}
+  labels:
+    app.kubernetes.io/name: website
+    app.kubernetes.io/instance: {{ $.Release.Name }}
+binaryData:
+  {{ base $path }}: {{ $.Files.Get $path | b64enc }}
+{{- end }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-nginx
+  labels:
+    app.kubernetes.io/name: website
+    app.kubernetes.io/instance: {{ .Release.Name }}
+data:
+  default.conf: |
+    server {
+      listen {{ .Values.service.targetPort }};
+      server_name _;
+      root /usr/share/nginx/html;
+      server_tokens off;
+
+      gzip on;
+      gzip_types text/css image/svg+xml;
+
+      add_header Content-Security-Policy "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" always;
+      add_header X-Content-Type-Options nosniff always;
+      add_header Referrer-Policy strict-origin-when-cross-origin always;
+
+      # Revalidate on each visit so a new version shows up right after a sync.
+      expires -1;
+
+      location = /healthz {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+      }
+
+      location / {
+        try_files $uri $uri/ =404;
+      }
+    }

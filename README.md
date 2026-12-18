@@ -81,3 +81,14 @@ the `mario` namespace and set `ingress.tls.secretName` to that Secret's name.
 
 This example uses the third-party `pengbai/docker-supermario` image; review
 the image and its provenance before using it in your cluster.
+
+## Company website
+
+The `apps/website/` chart serves `https://www.3aevolution.com` from a stock
+unprivileged nginx image. There is no image to build: the page, stylesheet,
+font and pictures live in `apps/website/site/` and are mounted from ConfigMaps.
+Keep each `.webp` file under about 180 KB so it fits in its ConfigMap. Edit those
+files and push to `main`; the pods roll automatically when the content changes.
+
+Set `contact.email` and/or `contact.phone` in `apps/website/values.yaml`. The
+contact section and its buttons are hidden while both are empty.
